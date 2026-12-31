@@ -1,23 +1,28 @@
 # Country Atlas
 
+[![CI](https://github.com/BrziMuhi/Week13WebProgramming/actions/workflows/ci.yml/badge.svg)](https://github.com/BrziMuhi/Week13WebProgramming/actions/workflows/ci.yml)
+
+[Open Country Atlas](https://week13webprogramming.onrender.com/) · [Check the live commit](https://week13webprogramming.onrender.com/api/health.php)
+
 Choose one of six countries to see its capital, region and income group.
-The page calls /api/country.php?code=BIH. PHP requests the World Bank
-country API and extracts the four display fields. No API key is required.
+The browser calls the PHP endpoint [country.php](https://week13webprogramming.onrender.com/api/country.php?code=BIH), which fetches and summarizes data from the World Bank API.
 
 ## Run locally
 
-With PHP 8.3 and Composer, run:
+With PHP 8.3 and Composer, run the following commands from the repository root.
 
     composer install
-    vendor/bin/phpunit
+    php vendor/bin/phpunit
     php -S localhost:18383 -t public
 
-Open http://localhost:18383/. Tests use hand-built responses and work offline.
+Open http://localhost:18383/. The three offline tests cover a complete response, a missing capital and an empty result.
 
 ## Deployment
 
-GitHub Actions checks PHP syntax and runs PHPUnit on pushes to main and pull requests.
-Use the Dockerfile on Render with main and After CI Checks Pass.
-Compare /api/health.php with the latest passing commit before and after a failing test.
+GitHub Actions installs dependencies, checks PHP syntax and runs PHPUnit on pushes to main and on pull requests. Render builds the Dockerfile from main with Auto-Deploy set to **After CI Checks Pass**.
 
-Public repository, CI badge, live URL and failed run link are pending publication.
+## Red run (not deployed)
+
+[Failed GitHub Actions run for 0277179](https://github.com/BrziMuhi/Week13WebProgramming/actions/runs/52986358599)
+
+The test deliberately expected `Missing` for a missing capital. The function returned `Unknown`, so PHPUnit failed. The health endpoint still reported `dedede3` after the failure. Restoring the expected value to `Unknown` fixes the test.

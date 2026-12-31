@@ -20,7 +20,7 @@ final class CountryTest extends TestCase
     public function test_missing_capital_has_fallback(): void
     {
         $result = Country::summarize([[], [['name' => 'Japan']]]);
-        $this->assertSame('Missing', $result['capital']);
+        $this->assertSame('Unknown', $result['capital']);
     }
 
     public function test_empty_result_is_rejected(): void
