@@ -1,22 +1,23 @@
-# <Your app name>
+# Country Atlas
 
-![CI](https://github.com/<your-username>/<your-repo>/actions/workflows/ci.yml/badge.svg)
+Choose one of six countries to see its capital, region and income group.
+The page calls /api/country.php?code=BIH. PHP requests the World Bank
+country API and extracts the four display fields. No API key is required.
 
-**Live:** https://<your-app>.up.railway.app   <!-- or https://<your-app>.onrender.com -->
+## Run locally
 
-One or two sentences: what the app shows and which public API it uses.
+With PHP 8.3 and Composer, run:
 
-## Run it locally
+    composer install
+    vendor/bin/phpunit
+    php -S localhost:18383 -t public
 
-```bash
-composer install
-php -S localhost:8000 -t public      # open http://localhost:8000
-vendor/bin/phpunit                   # the unit tests
-```
+Open http://localhost:18383/. Tests use hand-built responses and work offline.
 
-## How it is deployed
+## Deployment
 
-- GitHub Actions (`.github/workflows/ci.yml`) runs the tests on every push to `main` and on every pull request.
-- <Railway | Render> builds the `Dockerfile` and deploys `main` only after the CI checks are green
-  (Railway: *Wait for CI* · Render: *Auto-Deploy: After CI Checks Pass*).
-- `/api/health.php` shows which commit is live.
+GitHub Actions checks PHP syntax and runs PHPUnit on pushes to main and pull requests.
+Use the Dockerfile on Render with main and After CI Checks Pass.
+Compare /api/health.php with the latest passing commit before and after a failing test.
+
+Public repository, CI badge, live URL and failed run link are pending publication.

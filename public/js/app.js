@@ -1,23 +1,28 @@
-// The page only talks to OUR backend (api/...). The backend talks to the public API.
-function showWeather() {
-  const city = $('#city').val();
-  $('#result').text('Loading…');
-  $.ajax({ url: 'api/weather.php', data: { city: city }, dataType: 'json' })
-    .done(function (w) {
-      $('#result').empty().append(
-        $('<h2 class="h4">').text(w.city),
-        $('<p class="display-6 mb-1">').text(w.temperature + ' °C'),
-        $('<p class="mb-0">').text(w.description + ' · wind ' + w.wind + ' km/h')
-      );
-    })
-    .fail(function (xhr) {
-      const msg = xhr.responseJSON ? xhr.responseJSON.error : 'The server did not answer.';
-      $('#result').empty().append($('<p class="text-danger mb-0">').text(msg));
-    });
-}
+const menu = document.querySelector('select');
+const title = document.querySelector('h1');
+const details = document.querySelector('dl');
 
-$(function () {
-  $('#load').on('click', showWeather);
-  $.getJSON('api/health.php', function (h) { $('#version').text(h.commit); });
-  showWeather();
-});
+async function loadCountry() {
+    menu.disabled = true;
+    details.hidden = true;
+    title.textContent = 'Loading…';
+    try {
+        const response = await fetch('api/country.php?code=' + menu.value);
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        title.textContent = data.name;
+        for (const field of details.querySelectorAll('dd')) {
+            field.textContent = data[field.id];
+        }
+        details.hidden = false;
+    } catch {
+        title.textContent = 'Data unavailable. Reload to retry.';
+    } finally {
+        menu.disabled = false;
+    }
+}
+menu.addEventListener('change', loadCountry);
+loadCountry();
+fetch('api/health.php').then(r => r.json()).then(data => {
+    document.getElementById('version').textContent = 'Build ' + data.commit;
+}).catch(() => {});

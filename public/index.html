@@ -1,29 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Weather in BiH</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-</head>
-<body class="bg-light">
-  <main class="container py-5" style="max-width: 560px">
-    <h1 class="h3 mb-4">Weather in BiH</h1>
-    <div class="input-group mb-4">
-      <select id="city" class="form-select">
-        <option value="sarajevo">Sarajevo</option>
-        <option value="mostar">Mostar</option>
-        <option value="tuzla">Tuzla</option>
-        <option value="banja-luka">Banja Luka</option>
-        <option value="zenica">Zenica</option>
-      </select>
-      <button id="load" class="btn btn-primary">Show</button>
-    </div>
-    <div id="result" class="card card-body">Choose a city.</div>
-    <p class="text-muted small mt-4">Data: <a href="https://open-meteo.com/">Open-Meteo</a> · version <span id="version">…</span></p>
-  </main>
-
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="js/app.js"></script>
-</body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Country Atlas</title>
+<style>
+body{background:#f5f2e9;color:#123d36;font:17px system-ui;margin:0}
+main{max-width:650px;margin:10vh auto;padding:24px}
+header,footer,dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:22px}
+select{font:inherit;color:inherit;padding:10px;background:transparent;border:1px solid;border-radius:6px;max-width:100%}
+h1{font:normal clamp(38px,7vw,72px)/1.06 Georgia;margin:1em 0}
+dl div{padding:20px 0;border-top:1px solid #bbc8bb}
+dd{margin:0;font-weight:600}footer{font-size:14px;margin-top:52px;color:#526960}
+</style>
+<main>
+<header><strong>◎ Country Atlas</strong>
+<select aria-label="Country"><option value="BIH">Bosnia and Herzegovina</option>
+<option value="BRA">Brazil</option><option value="CAN">Canada</option>
+<option value="ITA">Italy</option><option value="JPN">Japan</option><option value="KEN">Kenya</option></select></header>
+<section aria-live="polite"><h1>Loading…</h1>
+<dl hidden><div><dt>Capital</dt><dd id="capital"></dd></div>
+<div><dt>Region</dt><dd id="region"></dd></div>
+<div><dt>Income group</dt><dd id="income"></dd></div></dl></section>
+<footer>Source · World Bank <span id="version"></span></footer>
+</main>
+<script src="js/app.js"></script>
 </html>
